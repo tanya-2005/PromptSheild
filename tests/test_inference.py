@@ -1,5 +1,6 @@
 import unittest
 from pathlib import Path
+from tempfile import TemporaryDirectory
 from types import SimpleNamespace
 from unittest.mock import patch
 
@@ -125,13 +126,15 @@ class InferenceTests(unittest.TestCase):
         self.service = DebertaInference(self.model_dir)
 
     def test_model_load_is_local_only_and_uses_eval_mode(self):
-        with patch(
-            "promptshield.inference.importlib.import_module",
-            side_effect=lambda name: (
-                FakeTorch() if name == "torch" else FakeTransformers
-            ),
-        ):
-            self.service.load()
+        with TemporaryDirectory() as temp_dir:
+            self.service.model_dir = Path(temp_dir)
+            with patch(
+                "promptshield.inference.importlib.import_module",
+                side_effect=lambda name: (
+                    FakeTorch() if name == "torch" else FakeTransformers
+                ),
+            ):
+                self.service.load()
         self.assertTrue(self.service.loaded)
         self.assertEqual(self.service.device, "cpu")
         self.assertTrue(FakeTransformers.model.evaluated)

@@ -256,6 +256,13 @@ class HealthEndpointTests(unittest.TestCase):
                 "model_id": "microsoft/deberta-v3-small",
                 "load_error": None,
             }),
+            ("GET", DEFAULT_BACKEND_URL + "/gateway/stats"): (200, {
+                "policy_id": "band_v1",
+                "allow": 0,
+                "review": 0,
+                "block": 0,
+                "unavailable": 0,
+            }),
         })
         health = route_endpoint(build_app(transport), "/api/health", "GET")()
         self.assertTrue(health["backend_reachable"])
@@ -331,6 +338,10 @@ class PrivacyTests(unittest.TestCase):
                 "loaded": True, "device": "cpu",
                 "model_id": "microsoft/deberta-v3-small", "load_error": None,
             }),
+            ("GET", DEFAULT_BACKEND_URL + "/gateway/stats"): (200, {
+                "policy_id": "band_v1", "allow": 0, "review": 0,
+                "block": 0, "unavailable": 0,
+            }),
         })
         app = build_app(transport)
         call_scan(app, SECRET_PROMPT)
@@ -347,6 +358,10 @@ class PrivacyTests(unittest.TestCase):
             ("GET", DEFAULT_BACKEND_URL + "/health"): (200, {
                 "loaded": True, "device": "cpu",
                 "model_id": "microsoft/deberta-v3-small", "load_error": None,
+            }),
+            ("GET", DEFAULT_BACKEND_URL + "/gateway/stats"): (200, {
+                "policy_id": "band_v1", "allow": 0, "review": 0,
+                "block": 0, "unavailable": 0,
             }),
         })
         app = build_app(transport)
