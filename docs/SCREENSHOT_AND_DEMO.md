@@ -10,7 +10,9 @@ The repository does not include synthetic screenshots. Start both local servers 
 4. Set the browser viewport to at least 1440 × 900.
 5. Save screenshots under `assets/screenshots/`:
    - `scanner.png`
-   - `scan-result.png`
+   - `block-result.png`
+   - `allow-result.png`
+   - `review-result.png`
    - `model-analytics.png`
    - `research-findings.png`
    - `system-status.png`

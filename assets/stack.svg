@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="510" height="28" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="600" fill="white" text-anchor="middle">
+  <g transform="translate(0 0)"><rect width="78" height="28" rx="5" fill="#275780"/><text x="39" y="19">Python</text></g>
+  <g transform="translate(84 0)"><rect width="83" height="28" rx="5" fill="#963c2b"/><text x="41.5" y="19">PyTorch</text></g>
+  <g transform="translate(173 0)"><rect width="103" height="28" rx="5" fill="#285976"/><text x="51.5" y="19">scikit-learn</text></g>
+  <g transform="translate(282 0)"><rect width="138" height="28" rx="5" fill="#735218"/><text x="69" y="19">HF Transformers</text></g>
+  <g transform="translate(426 0)"><rect width="84" height="28" rx="5" fill="#09665f"/><text x="42" y="19">FastAPI</text></g>
+</svg>
